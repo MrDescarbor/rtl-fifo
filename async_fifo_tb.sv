@@ -35,6 +35,10 @@ module trial #(parameter W=4,R=7)(output bit done);
 endmodule
 
 module tb;
+    initial if ($test$plusargs("wave")) begin
+        $dumpfile(`WAVEFILE);
+        $dumpvars(0,tb);
+    end
     wire a,b,c;
     trial #(4,7) fast_write(a);
     trial #(9,4) fast_read(b);
